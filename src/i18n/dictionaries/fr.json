@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "about": "a propos",
+    "skills": "competences",
+    "projects": "projets",
+    "contact": "contact"
+  },
+  "hero": {
+    "role": "Développeuse Fullstack",
+    "education": "Master 2 Informatique",
+    "description": "Développeuse polyvalente passionnée par le développement web et la conception logicielle. Compétences frontend et backend, impliquée dans tout le cycle de développement.",
+    "education_detail": "Actuellement en Master 2 à l'ENI Fianarantsoa.",
+    "cta_projects": "Voir mes projets",
+    "cta_contact": "Me contacter",
+    "cta_cv": "Télécharger mon CV",
+    "social_label": "retrouvez-moi sur"
+  },
+  "about": {
+    "title": "a propos",
+    "p1": "Je suis développeuse fullstack passionnée par le développement web et la conception logicielle. Actuellement en Master 2 Informatique à l'ENI Fianarantsoa, j'interviens sur l'ensemble du cycle de développement, du frontend au backend.",
+    "p2": "Mon parcours : Baccalauréat Série D au Saint Joseph Ouvrier Ambalavao, puis Licence en Informatique Générale (2021-2024) et maintenant Master 2 à l'ENI.",
+    "p3": "J'explore constamment de nouvelles technologies et repousse les limites de la programmation à travers des projets personnels créatifs. La musique et le basketball m'aident à maintenir l'équilibre entre le code et la vie.",
+    "traits": {
+      "fullstack": "Dév. Fullstack",
+      "master2": "Master 2 ENI",
+      "music": "Mélomane",
+      "basketball": "Basketball",
+      "data": "Data & Power BI",
+      "innovation": "Innovation"
+    },
+    "stats": {
+      "years_study": "années d'études",
+      "projects_done": "projets réalisés",
+      "tech_mastered": "technologies maîtrisées",
+      "passion_code": "passion pour le code"
+    }
+  },
+  "skills": {
+    "title": "competences",
+    "level_label": "niveau",
+    "levels": {
+      "expert": "expert",
+      "advanced": "avance",
+      "intermediate": "intermediaire"
+    },
+    "categories": {
+      "languages": "langages",
+      "frontend": "frontend",
+      "backend": "backend",
+      "database": "bases de données",
+      "ai-data": "ia & données",
+      "tools": "outils & méthodes"
+    }
+  },
+  "projects": {
+    "title": "projets",
+    "filter_all": "tous",
+    "no_results": "aucun projet trouvé dans cette catégorie.",
+    "filters": {
+      "all": "tous",
+      "fullstack": "fullstack",
+      "ai": "ia",
+      "data": "donnees"
+    },
+    "project1": {
+      "title": "Gestion Scolaire",
+      "description": "Application complète de gestion scolaire. Centralisation des données élèves, cours, notes et paiements. Suivi automatisé des frais de scolarité et gestion des salaires enseignants."
+    },
+    "project2": {
+      "title": "Assistant IA de Tâches",
+      "description": "Application de gestion de tâches intelligente avec intégration d'assistance IA. Planification et suivi des tâches en temps réel avec suggestions automatiques et priorisation par IA."
+    },
+    "project3": {
+      "title": "Dashboard Analytics",
+      "description": "Tableau de bord interactif pour l'analyse de données avec Power BI et Excel. Visualisation dynamique des indicateurs clés (KPI) et analyse des données pour la prise de décision."
+    },
+    "status": {
+      "production": "en ligne",
+      "development": "dev",
+      "archived": "archivé"
+    },
+    "actions": {
+      "source": "source",
+      "live": "voir"
+    },
+    "categories": {
+      "fullstack": "fullstack",
+      "ai": "ia",
+      "data": "données"
+    }
+  },
+  "contact": {
+    "title": "contact",
+    "directory": "repertoire de contacts",
+    "system": "SYSTEME / COMMUNICATIONS",
+    "location": "localisation",
+    "locationValue": "Antananarivo, Madagascar",
+    "emailLabel": "e-mail",
+    "whatsapp": "whatsapp",
+    "github": "github",
+    "githubValue": "github.com/afitiasarobidy-hub",
+    "linkedin": "linkedin",
+    "linkedinValue": "linkedin.com/in/adelaïde-fitia-sarobidy",
+    "emailBtn": "MAIL",
+    "copy": "COPIER",
+    "copied": "OK",
+    "nameLabel": "NOM",
+    "namePlaceholder": "Votre nom ...",
+    "emailPlaceholder": "votre@email.com",
+    "messageLabel": "MESSAGE",
+    "messagePlaceholder": "Votre message ...",
+    "sendBtn": "Envoyer",
+    "sending": "ENVOI...",
+    "sent": "ENVOYÉ !",
+    "footer": "construit avec Next.js / TailwindCSS / Framer Motion / passion",
+    "year": "2026",
+    "copyright": "tous droits reserves."
+  }
+}

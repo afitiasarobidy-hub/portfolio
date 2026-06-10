@@ -1,0 +1,120 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+
+export function HeroCard() {
+  const [showPhoto, setShowPhoto] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setShowPhoto((prev) => !prev);
+    }, 8000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="relative w-full max-w-md">
+
+      <div className="absolute -inset-1 bg-primary/10 rounded-xl blur-xl" />
+
+      <div className="relative glass rounded-xl overflow-hidden border border-border/50">
+
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-border/50 bg-card/50">
+          <span className="w-3 h-3 rounded-full bg-red-500/70" />
+          <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
+          <span className="w-3 h-3 rounded-full bg-green-500/70" />
+          <span className="ml-2 text-xs font-mono text-muted-foreground">
+            {showPhoto ? "photo.jpeg" : "profile.tsx"}
+          </span>
+          <div className="ml-auto flex items-center gap-1.5">
+            <button
+              onClick={() => setShowPhoto(false)}
+              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                !showPhoto ? "bg-primary" : "bg-border"
+              }`}
+            />
+            <button
+              onClick={() => setShowPhoto(true)}
+              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                showPhoto ? "bg-primary" : "bg-border"
+              }`}
+            />
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait">
+          {showPhoto ? (
+          <motion.div
+  key="photo"
+  initial={{ opacity: 0, scale: 1.05 }}
+  animate={{ opacity: 1, scale: 1 }}
+  exit={{ opacity: 0, scale: 0.95 }}
+  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+  className="relative w-full h-96 overflow-hidden bg-black/40"
+>
+  <Image
+    src="/photo.jpeg"
+    alt="FITIA SAROBIDY"
+    fill
+    className="object-cover object-[center_35%]"
+    priority
+  />
+</motion.div>
+          ) : (
+            <motion.div
+              key="code"
+              initial={{ opacity: 0, scale: 1.05 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="p-4 font-mono text-xs sm:text-sm space-y-1"
+            >
+              <div className="text-muted-foreground">
+                <span className="text-purple-400">const</span>{" "}
+                <span className="text-primary">developer</span> = {"{"}
+              </div>
+              <div className="pl-4 text-muted-foreground">
+                name: <span className="text-emerald-400">&apos;FITIA SAROBIDY&apos;</span>,
+              </div>
+              <div className="pl-4 text-muted-foreground">
+                role: <span className="text-emerald-400">&apos;Fullstack Developer&apos;</span>,
+              </div>
+              <div className="pl-4 text-muted-foreground">
+                education: <span className="text-emerald-400">&apos;Master 2 Informatique&apos;</span>,
+              </div>
+              <div className="pl-4 text-muted-foreground">
+                school: <span className="text-emerald-400">&apos;ENI Fianarantsoa&apos;</span>,
+              </div>
+              <div className="pl-4 text-muted-foreground">
+                location: <span className="text-emerald-400">&apos;Madagascar&apos;</span>,
+              </div>
+              <div className="pl-4 text-muted-foreground">stack: [</div>
+              <div className="pl-8 text-muted-foreground">
+                <span className="text-emerald-400">&apos;React&apos;</span>,{" "}
+                <span className="text-emerald-400">&apos;Next.js&apos;</span>,{" "}
+                <span className="text-emerald-400">&apos;FastAPI&apos;</span>,
+              </div>
+              <div className="pl-8 text-muted-foreground">
+                <span className="text-emerald-400">&apos;Python&apos;</span>,{" "}
+                <span className="text-emerald-400">&apos;PHP&apos;</span>,{" "}
+                <span className="text-emerald-400">&apos;Power BI&apos;</span>
+              </div>
+              <div className="pl-4 text-muted-foreground">],</div>
+              <div className="pl-4 text-muted-foreground">
+                passion:{" "}
+                <span className="text-emerald-400">
+                  &apos;Creer des solutions innovantes&apos;
+                </span>
+                ,
+              </div>
+              <div className="text-muted-foreground">{"}"}</div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+      </div>
+    </div>
+  );
+}

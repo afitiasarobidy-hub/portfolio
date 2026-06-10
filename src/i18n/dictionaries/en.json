@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "about": "about",
+    "skills": "skills",
+    "projects": "projects",
+    "contact": "contact"
+  },
+  "hero": {
+    "role": "Fullstack Developer",
+    "education": "Master 2 Computer Science",
+    "description": "Versatile developer passionate about web development and software design. Frontend and backend skills, involved in the entire development cycle.",
+    "education_detail": "Currently in Master 2 at ENI Fianarantsoa.",
+    "cta_projects": "View my projects",
+    "cta_contact": "Contact me",
+    "cta_cv": "Download my CV",
+    "social_label": "find me on"
+  },
+  "about": {
+    "title": "about me",
+    "p1": "I am a fullstack developer passionate about web development and software design. Currently in Master 2 Computer Science at ENI Fianarantsoa, I work on the entire development cycle, from frontend to backend.",
+    "p2": "My journey: Baccalaureate Series D at Saint Joseph Ouvrier Ambalavao, then Bachelor in General Computer Science (2021-2024) and now Master 2 at ENI.",
+    "p3": "I constantly explore new technologies and push the limits of programming through creative personal projects. Music and basketball help me maintain balance between code and life.",
+    "traits": {
+      "fullstack": "Fullstack dev",
+      "master2": "Master 2 ENI",
+      "music": "Music lover",
+      "basketball": "Basketball",
+      "data": "Data & Power BI",
+      "innovation": "Innovation"
+    },
+    "stats": {
+      "years_study": "years of study",
+      "projects_done": "projects completed",
+      "tech_mastered": "technologies mastered",
+      "passion_code": "passion for code"
+    }
+  },
+  "skills": {
+    "title": "skills",
+    "level_label": "level",
+    "levels": {
+      "expert": "expert",
+      "advanced": "advanced",
+      "intermediate": "intermediate"
+    },
+    "categories": {
+      "languages": "languages",
+      "frontend": "frontend",
+      "backend": "backend",
+      "database": "databases",
+      "ai-data": "ai & data",
+      "tools": "tools & methods"
+    }
+  },
+  "projects": {
+    "title": "projects",
+    "filter_all": "all",
+    "no_results": "no projects found in this category.",
+    "filters": {
+      "all": "all",
+      "fullstack": "fullstack",
+      "ai": "ai",
+      "data": "data"
+    },
+    "project1": {
+      "title": "School Management",
+      "description": "Complete school management application. Centralization of student data, courses, grades and payments. Automated tuition tracking and teacher salary management."
+    },
+    "project2": {
+      "title": "Task AI Assistant",
+      "description": "Intelligent task management application with AI assistance integration. Real-time task planning and tracking with automatic suggestions and AI prioritization."
+    },
+    "project3": {
+      "title": "Dashboard Analytics",
+      "description": "Interactive dashboard for data analysis with Power BI and Excel. Dynamic visualization of key indicators (KPI) and data analysis for decision making."
+    },
+    "status": {
+      "production": "live",
+      "development": "dev",
+      "archived": "archived"
+    },
+    "actions": {
+      "source": "source",
+      "live": "live"
+    },
+    "categories": {
+      "fullstack": "fullstack",
+      "ai": "ai",
+      "data": "data"
+    }
+  },
+  "contact": {
+    "title": "contact",
+    "directory": "contact directory",
+    "system": "SYSTEM / COMMUNICATIONS",
+    "location": "current location",
+    "locationValue": "Antananarivo, Madagascar",
+    "emailLabel": "email",
+    "whatsapp": "whatsapp",
+    "github": "github",
+    "githubValue": "github.com/afitiasarobidy-hub",
+    "linkedin": "linkedin",
+    "linkedinValue": "linkedin.com/in/adelaïde-fitia-sarobidy",
+    "emailBtn": "MAIL",
+    "copy": "COPY",
+    "copied": "OK",
+    "nameLabel": "> NAME",
+    "namePlaceholder": "Your name ...",
+    "emailPlaceholder": "your@email.com",
+    "messageLabel": "> MESSAGE",
+    "messagePlaceholder": "Your message ...",
+    "sendBtn": "> Send",
+    "sending": "SENDING...",
+    "sent": "SENT!",
+    "footer": "built with Next.js · TailwindCSS · Framer Motion · passion",
+    "year": "2026",
+    "copyright": "all rights reserved."
+  }
+}

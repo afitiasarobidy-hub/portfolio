@@ -1,0 +1,154 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useI18n } from "@/i18n/context";
+import { ProjectCard } from "./project-card";
+import { cn } from "@/lib/utils";
+
+type ProjectCategory = "fullstack" | "ai" | "data";
+
+const filters: { value: ProjectCategory | "all"; key: string }[] = [
+  { value: "all", key: "all" },
+  { value: "fullstack", key: "fullstack" },
+  { value: "ai", key: "ai" },
+  { value: "data", key: "data" },
+];
+
+interface ProjectData {
+  stack: string[];
+  category: ProjectCategory;
+  status: "production" | "development";
+  github?: string;
+  video?: string;
+  carousel?: { src: string }[];
+  featured?: boolean;
+  year: number;
+}
+
+const projectsData: Record<string, ProjectData> = {
+  project1: {
+    stack: ["HTML", "CSS", "JavaScript", "PHP", "TailwindCSS", "MySQL", "UML"],
+    category: "fullstack",
+    status: "production",
+    featured: true,
+    year: 2024,
+    carousel: [
+      { src: "/note.png" },
+      { src: "/ecolage.png" },
+      { src: "/rapport.png" },
+    ],
+  },
+  project2: {
+    stack: ["React", "TypeScript", "FastAPI", "Python", "TailwindCSS", "MySQL", "SQLAlchemy", "Docker", "shadcn/ui"],
+    category: "ai",
+    status: "development",
+    video: "/Taskflow.mp4",
+    featured: true,
+    year: 2025,
+  },
+  project3: {
+    stack: ["Power BI", "Excel", "pandas", "numpy", "Python"],
+    category: "data",
+    status: "production",
+    year: 2026,
+    featured: true,
+    carousel: [
+      { src: "/dashboard.png" },
+    ],
+  },
+};
+
+export function ProjectsSection() {
+  const [activeFilter, setActiveFilter] = useState("all");
+  const { t } = useI18n();
+
+  const projectKeys = ["project1", "project2", "project3"];
+
+  const filteredProjects = projectKeys.filter((key) => {
+    if (activeFilter === "all") return true;
+    return projectsData[key].category === activeFilter;
+  });
+
+  return (
+    <section id="projects" className="relative py-32 px-6">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="flex items-center gap-4 mb-12"
+        >
+          <span className="font-mono text-primary text-sm">03.</span>
+          <h2 className="text-3xl font-bold">{String(t("projects.title"))}</h2>
+          <div className="flex-1 h-px bg-border/50" />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="flex flex-wrap gap-2 mb-12"
+        >
+          {filters.map((filter) => (
+            <button
+              key={filter.value}
+              onClick={() => setActiveFilter(filter.value)}
+              className={cn(
+                "px-4 py-1.5 rounded-full text-xs font-mono font-medium",
+                "border transition-all duration-300",
+                activeFilter === filter.value
+                  ? "bg-primary/15 text-primary border-primary/40"
+                  : "bg-transparent text-muted-foreground border-border/30 hover:border-border/60 hover:text-foreground"
+              )}
+            >
+              {String(t("projects.filters." + filter.key))}
+            </button>
+          ))}
+        </motion.div>
+
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((key, index) => {
+              const data = projectsData[key];
+              const title = String(t("projects." + key + ".title"));
+              const description = String(t("projects." + key + ".description"));
+
+              return (
+                <ProjectCard
+                  key={key}
+                  title={title}
+                  description={description}
+                  stack={data.stack}
+                  category={data.category}
+                  status={data.status}
+                  github={data.github}
+                  video={data.video}
+                  carousel={data.carousel}
+                  featured={data.featured}
+                  year={data.year}
+                  index={index}
+                />
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
+
+        {filteredProjects.length === 0 && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center text-muted-foreground font-mono py-12"
+          >
+            {String(t("projects.no_results"))}
+          </motion.p>
+        )}
+      </div>
+    </section>
+  );
+}

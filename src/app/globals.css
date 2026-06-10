@@ -1,0 +1,333 @@
+/* src/app/globals.css */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   THÈME TAILWIND v4 — MAPPING DES VARIABLES
+   Tailwind v4 utilise @theme inline pour mapper
+   les variables CSS vers les utilitaires Tailwind.
+   bg-background → var(--background) etc.
+   ============================================ */
+
+@theme inline {
+  /* Couleurs système */
+  --color-background:         var(--background);
+  --color-foreground:         var(--foreground);
+  --color-card:               var(--card);
+  --color-card-foreground:    var(--card-foreground);
+  --color-popover:            var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary:            var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary:          var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:              var(--muted);
+  --color-muted-foreground:   var(--muted-foreground);
+  --color-accent:             var(--accent);
+  --color-accent-foreground:  var(--accent-foreground);
+  --color-destructive:        var(--destructive);
+  --color-border:             var(--border);
+  --color-input:              var(--input);
+  --color-ring:               var(--ring);
+
+  /* Border radius */
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  /* Fonts */
+  --font-sans:    var(--font-geist-sans);
+  --font-mono:    var(--font-geist-mono);
+  --font-display: var(--font-geist-sans);
+
+  /* ============================================
+     COULEURS CUSTOM MOCHA MOUSSE
+     Accessibles via bg-mocha-500, text-glow-orange etc.
+     ============================================ */
+
+  /* Palette Mocha */
+  --color-mocha-50:  oklch(0.98 0.01 60);
+  --color-mocha-100: oklch(0.94 0.03 60);
+  --color-mocha-200: oklch(0.86 0.06 55);
+  --color-mocha-300: oklch(0.76 0.10 50);
+  --color-mocha-400: oklch(0.65 0.13 48);
+  --color-mocha-500: oklch(0.55 0.14 46);
+  --color-mocha-600: oklch(0.45 0.12 44);
+  --color-mocha-700: oklch(0.36 0.10 42);
+  --color-mocha-800: oklch(0.27 0.07 40);
+  --color-mocha-900: oklch(0.20 0.05 38);
+  --color-mocha-950: oklch(0.13 0.03 36);
+
+  /* Glow colors */
+  --color-glow-orange: oklch(0.70 0.18 45);
+  --color-glow-amber:  oklch(0.65 0.15 50);
+  --color-glow-brown:  oklch(0.50 0.10 44);
+  --color-glow-warm:   oklch(0.72 0.12 52);
+
+  /* Animations */
+  --animate-fade-in:         fade-in 0.6s ease-out forwards;
+  --animate-fade-in-down:    fade-in-down 0.6s ease-out forwards;
+  --animate-glow-pulse:      glow-pulse 3s ease-in-out infinite;
+  --animate-terminal-cursor: terminal-cursor 1s step-end infinite;
+  --animate-shimmer:         shimmer 2s linear infinite;
+  --animate-grid-fade:       grid-fade 1s ease-out forwards;
+}
+
+/* ============================================
+   THÈME MOCHA MOUSSE — DARK (FORCÉ)
+   On ne définit qu'un seul thème dark.
+   Pas de light mode — choix artistique délibéré.
+   ============================================ */
+
+:root {
+  /* Fond principal — brun très sombre, presque noir chaud */
+  --background: oklch(0.12 0.01 55);
+
+  /* Texte — blanc cassé légèrement chaud */
+  --foreground: oklch(0.93 0.01 70);
+
+  /* Cartes — légèrement plus claires que le fond */
+  --card:            oklch(0.16 0.01 55);
+  --card-foreground: oklch(0.93 0.01 70);
+
+  /* Popover */
+  --popover:            oklch(0.16 0.01 55);
+  --popover-foreground: oklch(0.93 0.01 70);
+
+  /* PRIMARY — Orange/brun chaud, signature Mocha Mousse */
+  --primary:            oklch(0.68 0.14 46);
+  --primary-foreground: oklch(0.12 0.01 55);
+
+  /* Secondary — brun moyen discret */
+  --secondary:            oklch(0.22 0.02 50);
+  --secondary-foreground: oklch(0.85 0.01 65);
+
+  /* Muted — pour les éléments secondaires */
+  --muted:            oklch(0.20 0.01 50);
+  --muted-foreground: oklch(0.58 0.03 55);
+
+  /* Accent — orange légèrement plus vif */
+  --accent:            oklch(0.72 0.16 48);
+  --accent-foreground: oklch(0.12 0.01 55);
+
+  /* Destructive */
+  --destructive: oklch(0.65 0.22 25);
+
+  /* Bordures — très subtiles, quasi invisibles */
+  --border: oklch(1 0 0 / 8%);
+
+  /* Input */
+  --input: oklch(1 0 0 / 10%);
+
+  /* Ring focus — couleur primaire */
+  --ring: oklch(0.68 0.14 46);
+
+  /* Border radius */
+  --radius: 0.5rem;
+}
+
+/* ============================================
+   CLASSE .dark — IDENTIQUE À :root
+   next-themes applique .dark sur <html>.
+   On garde la même valeur pour cohérence.
+   ============================================ */
+
+.dark {
+  --background: oklch(0.12 0.01 55);
+  --foreground: oklch(0.93 0.01 70);
+  --card:            oklch(0.16 0.01 55);
+  --card-foreground: oklch(0.93 0.01 70);
+  --popover:            oklch(0.16 0.01 55);
+  --popover-foreground: oklch(0.93 0.01 70);
+  --primary:            oklch(0.68 0.14 46);
+  --primary-foreground: oklch(0.12 0.01 55);
+  --secondary:            oklch(0.22 0.02 50);
+  --secondary-foreground: oklch(0.85 0.01 65);
+  --muted:            oklch(0.20 0.01 50);
+  --muted-foreground: oklch(0.58 0.03 55);
+  --accent:            oklch(0.72 0.16 48);
+  --accent-foreground: oklch(0.12 0.01 55);
+  --destructive: oklch(0.65 0.22 25);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.68 0.14 46);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply font-sans;
+    /* Scroll behavior géré par Lenis — pas de scroll natif */
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar custom — style terminal Mocha */
+  ::-webkit-scrollbar       { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--background); }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.68 0.14 46 / 35%);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.68 0.14 46 / 65%);
+  }
+
+  /* Sélection de texte */
+  ::selection {
+    background: oklch(0.68 0.14 46 / 30%);
+    color: var(--foreground);
+  }
+}
+
+/* ============================================
+   UTILITAIRES CUSTOM
+   @layer utilities → disponibles comme classes Tailwind
+   ============================================ */
+
+@layer utilities {
+
+  /* GRID FUTURISTE — fond animé */
+  .bg-grid {
+    background-image:
+      linear-gradient(oklch(1 0 0 / 5%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(1 0 0 / 5%) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .bg-grid-sm {
+    background-image:
+      linear-gradient(oklch(1 0 0 / 3%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(1 0 0 / 3%) 1px, transparent 1px);
+    background-size: 25px 25px;
+  }
+
+  /* TEXT GLOW — effet lumineux sur texte */
+  .text-glow {
+    text-shadow: 0 0 25px oklch(0.68 0.14 46 / 80%);
+  }
+
+  .text-glow-sm {
+    text-shadow: 0 0 12px oklch(0.68 0.14 46 / 50%);
+  }
+
+  .text-glow-lg {
+    text-shadow:
+      0 0 20px oklch(0.68 0.14 46 / 60%),
+      0 0 60px oklch(0.68 0.14 46 / 30%);
+  }
+
+  /* BOX GLOW — lueur sur les éléments */
+  .glow-sm  { box-shadow: 0 0 10px oklch(0.68 0.14 46 / 30%); }
+  .glow-md  { box-shadow: 0 0 20px oklch(0.68 0.14 46 / 40%); }
+  .glow-lg  { box-shadow: 0 0 40px oklch(0.68 0.14 46 / 50%); }
+  .glow-xl  { box-shadow: 0 0 60px oklch(0.68 0.14 46 / 60%); }
+  .inner-glow {
+    box-shadow: inset 0 0 20px oklch(0.68 0.14 46 / 10%);
+  }
+
+  /* GLASSMORPHISM */
+  .glass {
+    background: oklch(0.16 0.01 55 / 60%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 8%);
+  }
+
+  .glass-strong {
+    background: oklch(0.16 0.01 55 / 80%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid oklch(1 0 0 / 12%);
+  }
+
+  /* GLOW BACKGROUND RADIAL */
+  .glow-bg {
+    background: radial-gradient(
+      ellipse at center,
+      oklch(0.68 0.14 46 / 12%) 0%,
+      transparent 70%
+    );
+  }
+
+  .glow-bg-top {
+    background: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      oklch(0.68 0.14 46 / 20%) 0%,
+      transparent 70%
+    );
+  }
+
+  /* GRADIENT MOCHA */
+  .gradient-mocha {
+    background: linear-gradient(
+      135deg,
+      oklch(0.68 0.14 46) 0%,
+      oklch(0.72 0.16 48) 100%
+    );
+  }
+
+  /* FADE MASKS */
+  .fade-bottom {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .fade-top {
+    mask-image: linear-gradient(to top, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, black 60%, transparent 100%);
+  }
+}
+
+/* ============================================
+   KEYFRAMES — Animations CSS personnalisées
+   ============================================ */
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px oklch(0.68 0.14 46 / 30%); }
+  50%       { box-shadow: 0 0 45px oklch(0.68 0.14 46 / 60%); }
+}
+
+@keyframes terminal-cursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
+
+@keyframes grid-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
