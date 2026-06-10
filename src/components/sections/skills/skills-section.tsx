@@ -22,11 +22,11 @@ const categories: SkillCategory[] = [
     id: "languages",
     icon: "⌨️",
     skills: [
-      { name: "HTML", level: "expert" },
-      { name: "CSS", level: "expert" },
-      { name: "JavaScript", level: "advanced" },
-      { name: "TypeScript", level: "advanced" },
-      { name: "Python", level: "advanced" },
+      { name: "HTML", level: "advanced" },
+      { name: "CSS", level: "advanced" },
+      { name: "JavaScript", level: "intermediate" },
+      { name: "TypeScript", level: "intermediate" },
+      { name: "Python", level: "intermediate" },
       { name: "PHP", level: "intermediate" },
     ],
   },
@@ -34,9 +34,9 @@ const categories: SkillCategory[] = [
     id: "frontend",
     icon: "🎨",
     skills: [
-      { name: "React.js", level: "advanced" },
-      { name: "Next.js", level: "advanced" },
-      { name: "TailwindCSS", level: "advanced" },
+      { name: "React.js", level: "intermediate" },
+      { name: "Next.js", level: "intermediate" },
+      { name: "TailwindCSS", level: "intermediate" },
       { name: "Framer Motion", level: "intermediate" },
     ],
   },
@@ -44,7 +44,7 @@ const categories: SkillCategory[] = [
     id: "backend",
     icon: "⚡",
     skills: [
-      { name: "FastAPI", level: "advanced" },
+      { name: "FastAPI", level: "intermediate" },
       { name: "Flask", level: "intermediate" },
       { name: "Django", level: "intermediate" },
       { name: "Express.js", level: "intermediate" },
@@ -55,7 +55,7 @@ const categories: SkillCategory[] = [
     icon: "🗄️",
     skills: [
       { name: "MySQL", level: "advanced" },
-      { name: "PostgreSQL", level: "advanced" },
+      { name: "PostgreSQL", level: "intermediate" },
     ],
   },
   {
@@ -63,7 +63,7 @@ const categories: SkillCategory[] = [
     icon: "📊",
     skills: [
       { name: "OpenAI API", level: "intermediate" },
-      { name: "Power BI", level: "advanced" },
+      { name: "Power BI", level: "intermediate" },
       { name: "pandas", level: "intermediate" },
       { name: "numpy", level: "intermediate" },
       { name: "Excel avancé", level: "advanced" },
@@ -73,7 +73,7 @@ const categories: SkillCategory[] = [
     id: "tools",
     icon: "🛠️",
     skills: [
-      { name: "Git", level: "advanced" },
+      { name: "Git", level: "intermediate" },
       { name: "WebSockets", level: "intermediate" },
       { name: "Socket.io", level: "intermediate" },
       { name: "MERISE", level: "advanced" },
