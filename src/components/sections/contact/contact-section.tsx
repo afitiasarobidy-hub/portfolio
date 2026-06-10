@@ -41,11 +41,17 @@ interface ContactEntry {
   copyable?: boolean;
 }
 
+// ⚠️ REMPLACE CES VALEURS PAR TES VRAIS IDENTIFIANTS EMAILJS
+const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_XXXXXXX";
+const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_XXXXXXX";
+const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "XXXXXXXXXXXXXXXX";
+
 export function ContactSection() {
   const [copied, setCopied] = useState<CopiedKey>(null);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { t } = useI18n();
 
   const email = "afitiasarobidy@gmail.com";
@@ -64,11 +70,47 @@ export function ContactSection() {
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setSending(false);
-    setSent(true);
-    setTimeout(() => setSent(false), 3000);
-    setFormData({ name: "", email: "", message: "" });
+    setError(null);
+
+    try {
+      const emailjs = await import("@emailjs/browser");
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          message: formData.message,
+          to_email: email,
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      setSent(true);
+      setFormData({ name: "", email: "", message: "" });
+      setTimeout(() => setSent(false), 4000);
+    } catch (err: unknown) {
+      // EmailJS renvoie un EmailJSResponseStatus avec { status: number, text: string }
+      let msg = "Envoi échoué. Réessaie ou contacte-moi directement.";
+
+      if (err && typeof err === "object") {
+        if ("text" in err && typeof (err as Record<string, unknown>).text === "string") {
+          msg = (err as { text: string }).text;
+        } else if ("message" in err && typeof (err as Record<string, unknown>).message === "string") {
+          msg = (err as { message: string }).message;
+        } else {
+          try {
+            msg = JSON.stringify(err);
+          } catch {
+            msg = "Erreur inconnue lors de l'envoi.";
+          }
+        }
+      }
+
+      console.error("EmailJS error:", err);
+      setError(msg);
+    } finally {
+      setSending(false);
+    }
   };
 
   const contacts: ContactEntry[] = [
@@ -118,7 +160,6 @@ export function ContactSection() {
       <div className="absolute inset-0 glow-bg pointer-events-none" />
 
       <div className="relative z-10 max-w-5xl mx-auto">
-        {/* En-tête de section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -135,7 +176,6 @@ export function ContactSection() {
           <div className="flex-1 h-px bg-border/40" />
         </motion.div>
 
-        {/* Deux panneaux */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* GAUCHE — Répertoire */}
           <motion.div
@@ -145,7 +185,6 @@ export function ContactSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="rounded-xl border border-border/50 bg-card/30 backdrop-blur-sm overflow-hidden"
           >
-            {/* En-tête panneau */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-border/40 bg-muted/20">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
@@ -161,7 +200,6 @@ export function ContactSection() {
               </span>
             </div>
 
-            {/* Lignes de contact */}
             <div className="divide-y divide-border/30">
               {contacts.map((entry, i) => (
                 <motion.div
@@ -185,14 +223,14 @@ export function ContactSection() {
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="flex items-center gap-1.5 flex-shrink-0">
                     {entry.id === "email" && (
                       <a
                         href={`mailto:${entry.value}`}
                         className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10px] font-mono font-semibold bg-primary text-primary-foreground hover:bg-primary/80 transition-colors"
                       >
                         <Mail className="w-3 h-3" />
-                        {String(t("contact.emailBtn"))}
+                        <span className="hidden lg:inline">{String(t("contact.emailBtn"))}</span>
                       </a>
                     )}
                     {entry.copyable && (
@@ -205,9 +243,11 @@ export function ContactSection() {
                         ) : (
                           <Copy className="w-3 h-3" />
                         )}
-                        {copied === entry.id
-                          ? String(t("contact.copied"))
-                          : String(t("contact.copy"))}
+                        <span className="hidden lg:inline">
+                          {copied === entry.id
+                            ? String(t("contact.copied"))
+                            : String(t("contact.copy"))}
+                        </span>
                       </button>
                     )}
                     {entry.href && (
@@ -234,21 +274,18 @@ export function ContactSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="rounded-xl border border-border/50 bg-card/30 backdrop-blur-sm overflow-hidden flex flex-col"
           >
-            {/* Chrome de fenêtre */}
             <div className="flex items-center gap-3 px-4 py-3 border-b border-border/40 bg-muted/20">
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-full bg-red-500/80" />
                 <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
                 <span className="w-3 h-3 rounded-full bg-green-500/80" />
               </div>
-              <span className="font-mono text-xs text-muted-foreground flex-1 text-center">
-                {email.split("@")[0]}@hypr:~/mail
+              <span className="font-mono text-xs text-muted-foreground flex-1 text-center truncate">
+                {email}:~/mail
               </span>
             </div>
 
-            {/* Corps du formulaire */}
             <form onSubmit={handleSend} className="flex flex-col flex-1 p-5 gap-5">
-              {/* Nom */}
               <div>
                 <label className="font-mono text-xs text-primary tracking-widest block mb-2">
                   {String(t("contact.nameLabel"))}
@@ -266,7 +303,6 @@ export function ContactSection() {
                 />
               </div>
 
-              {/* Email */}
               <div>
                 <label className="font-mono text-xs text-primary tracking-widest block mb-2">
                   &gt; {String(t("contact.emailLabel"))}
@@ -284,7 +320,6 @@ export function ContactSection() {
                 />
               </div>
 
-              {/* Message */}
               <div className="flex-1 flex flex-col">
                 <label className="font-mono text-xs text-primary tracking-widest block mb-2">
                   {String(t("contact.messageLabel"))}
@@ -302,7 +337,10 @@ export function ContactSection() {
                 />
               </div>
 
-              {/* Bouton d'envoi */}
+              {error && (
+                <p className="font-mono text-xs text-red-400 -mt-2">{error}</p>
+              )}
+
               <button
                 type="submit"
                 disabled={sending || sent}
@@ -316,27 +354,17 @@ export function ContactSection() {
                 )}
               >
                 {sent ? (
-                  <>
-                    <Check className="w-4 h-4" />
-                    {String(t("contact.sent"))}
-                  </>
+                  <><Check className="w-4 h-4" />{String(t("contact.sent"))}</>
                 ) : sending ? (
-                  <>
-                    <span className="animate-spin w-4 h-4 border-2 border-white/30 border-t-white rounded-full" />
-                    {String(t("contact.sending"))}
-                  </>
+                  <><span className="animate-spin w-4 h-4 border-2 border-white/30 border-t-white rounded-full" />{String(t("contact.sending"))}</>
                 ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    {String(t("contact.sendBtn"))}
-                  </>
+                  <><Send className="w-4 h-4" />{String(t("contact.sendBtn"))}</>
                 )}
               </button>
             </form>
           </motion.div>
         </div>
 
-        {/* Pied de page */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}

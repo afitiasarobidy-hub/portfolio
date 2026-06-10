@@ -54,13 +54,13 @@ export function HeroCard() {
   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
   className="relative w-full h-96 overflow-hidden bg-black/40"
 >
-  <Image
-    src="/photo.jpeg"
-    alt="FITIA SAROBIDY"
-    fill
-    className="object-cover object-[center_35%]"
-    priority
-  />
+ <Image
+  src="/photo.jpeg"
+  fill
+  alt="Fitia Sarobidy"
+  sizes="(max-width: 768px) 100vw, 50vw" 
+  className="object-cover"
+/>
 </motion.div>
           ) : (
             <motion.div

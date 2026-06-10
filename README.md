@@ -226,3 +226,71 @@ portfolio
 └─ tsconfig.json
 
 ```
+```
+portfolio
+├─ AGENTS.md
+├─ CLAUDE.md
+├─ components.json
+├─ eslint.config.mjs
+├─ next.config.ts
+├─ package-lock.json
+├─ package.json
+├─ postcss.config.mjs
+├─ public
+│  ├─ CV_FITIA_SAROBIDY.pdf
+│  ├─ dashboard.png
+│  ├─ ecolage.png
+│  ├─ file.svg
+│  ├─ globe.svg
+│  ├─ next.svg
+│  ├─ note.png
+│  ├─ photo.jpeg
+│  ├─ rapport.png
+│  ├─ Taskflow.mp4
+│  ├─ vercel.svg
+│  └─ window.svg
+├─ README.md
+├─ src
+│  ├─ app
+│  │  ├─ favicon.ico
+│  │  ├─ globals.css
+│  │  ├─ layout.tsx
+│  │  └─ page.tsx
+│  ├─ components
+│  │  ├─ layout
+│  │  │  └─ navbar.tsx
+│  │  ├─ sections
+│  │  │  ├─ about
+│  │  │  │  └─ about-section.tsx
+│  │  │  ├─ contact
+│  │  │  │  └─ contact-section.tsx
+│  │  │  ├─ hero
+│  │  │  │  ├─ hero-badge.tsx
+│  │  │  │  ├─ hero-card.tsx
+│  │  │  │  ├─ hero-section.tsx
+│  │  │  │  └─ hero-terminal.tsx
+│  │  │  ├─ projects
+│  │  │  │  ├─ project-card.tsx
+│  │  │  │  └─ projects-section.tsx
+│  │  │  └─ skills
+│  │  │     └─ skills-section.tsx
+│  │  ├─ shared
+│  │  │  ├─ language-switcher.tsx
+│  │  │  ├─ smooth-scroll-provider.tsx
+│  │  │  └─ theme-provider.tsx
+│  │  └─ ui
+│  │     └─ button.tsx
+│  ├─ hooks
+│  │  └─ use-scroll-animations.ts
+│  ├─ i18n
+│  │  ├─ context.tsx
+│  │  └─ dictionaries
+│  │     ├─ en.json
+│  │     └─ fr.json
+│  ├─ lib
+│  │  └─ utils.ts
+│  └─ types
+│     └─ index.ts
+└─ tsconfig.json
+
+```

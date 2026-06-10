@@ -159,11 +159,12 @@ export function HeroSection() {
 
         </div>
 
+        {/* Card visible sur tous les écrans, centrée sur mobile */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.4, ease: "easeOut" }}
-          className="hidden sm:flex justify-center lg:justify-end"
+          className="flex justify-center lg:justify-end"
         >
           <HeroCard />
         </motion.div>
