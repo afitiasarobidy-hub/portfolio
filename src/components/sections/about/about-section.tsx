@@ -1,6 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { 
+  Laptop, 
+  GraduationCap, 
+  Music, 
+  Circle,  
+  BarChart3, 
+  Rocket,
+  type LucideIcon
+} from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import { cn } from "@/lib/utils";
 
@@ -11,13 +20,13 @@ const stats = [
   { value: "∞",   key: "passion_code" },
 ];
 
-const traits = [
-  { icon: "💻", key: "fullstack" },
-  { icon: "🎓", key: "master2" },
-  { icon: "🎵", key: "music" },
-  { icon: "🏀", key: "basketball" },
-  { icon: "📊", key: "data" },
-  { icon: "🚀", key: "innovation" },
+const traits: { icon: LucideIcon; key: string }[] = [
+  { icon: Laptop, key: "fullstack" },
+  { icon: GraduationCap, key: "master2" },
+  { icon: Music, key: "music" },
+  { icon: Circle, key: "basketball" },
+  { icon: BarChart3, key: "data" },
+  { icon: Rocket, key: "innovation" },
 ];
 
 export function AboutSection() {
@@ -80,15 +89,18 @@ export function AboutSection() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="flex flex-wrap gap-2 pt-2"
             >
-              {traits.map((trait) => (
-                <span
-                  key={trait.key}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass text-sm text-muted-foreground border border-border/50"
-                >
-                  <span>{trait.icon}</span>
-                  <span className="font-mono">{String(t("about.traits." + trait.key))}</span>
-                </span>
-              ))}
+              {traits.map((trait) => {
+                const Icon = trait.icon;
+                return (
+                  <span
+                    key={trait.key}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass text-sm text-muted-foreground border border-border/50"
+                  >
+                    <Icon className="w-4 h-4 text-primary" />
+                    <span className="font-mono">{String(t("about.traits." + trait.key))}</span>
+                  </span>
+                );
+              })}
             </motion.div>
 
           </div>

@@ -1,6 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import {
+  Keyboard,
+  Palette,
+  Server,
+  Database,
+  Brain,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import { cn } from "@/lib/utils";
 
@@ -13,14 +22,14 @@ interface Skill {
 
 interface SkillCategory {
   id: string;
-  icon: string;
+  icon: LucideIcon;
   skills: Skill[];
 }
 
 const categories: SkillCategory[] = [
   {
     id: "languages",
-    icon: "⌨️",
+    icon: Keyboard,
     skills: [
       { name: "HTML", level: "advanced" },
       { name: "CSS", level: "advanced" },
@@ -32,17 +41,17 @@ const categories: SkillCategory[] = [
   },
   {
     id: "frontend",
-    icon: "🎨",
+    icon: Palette,
     skills: [
       { name: "React.js", level: "intermediate" },
       { name: "Next.js", level: "intermediate" },
-      { name: "TailwindCSS", level: "intermediate" },
+      { name: "TailwindCSS", level: "advanced" },
       { name: "Framer Motion", level: "intermediate" },
     ],
   },
   {
     id: "backend",
-    icon: "⚡",
+    icon: Server,
     skills: [
       { name: "FastAPI", level: "intermediate" },
       { name: "Flask", level: "intermediate" },
@@ -52,7 +61,7 @@ const categories: SkillCategory[] = [
   },
   {
     id: "database",
-    icon: "🗄️",
+    icon: Database,
     skills: [
       { name: "MySQL", level: "advanced" },
       { name: "PostgreSQL", level: "intermediate" },
@@ -60,7 +69,7 @@ const categories: SkillCategory[] = [
   },
   {
     id: "ai-data",
-    icon: "📊",
+    icon: Brain,
     skills: [
       { name: "OpenAI API", level: "intermediate" },
       { name: "Power BI", level: "intermediate" },
@@ -71,7 +80,7 @@ const categories: SkillCategory[] = [
   },
   {
     id: "tools",
-    icon: "🛠️",
+    icon: Wrench,
     skills: [
       { name: "Git", level: "intermediate" },
       { name: "WebSockets", level: "intermediate" },
@@ -170,56 +179,59 @@ export function SkillsSection() {
 
         {/* Grid des catégories */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {categories.map((category, catIndex) => (
-            <motion.div
-              key={category.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.5,
-                delay: catIndex * 0.1,
-                ease: [0.22, 1, 0.36, 1] as const,
-              }}
-              className="glass rounded-xl p-6 border border-border/50 hover:border-primary/20 transition-colors duration-300"
-            >
-              {/* Titre de catégorie */}
-              <div className="flex items-center gap-3 mb-4 pb-4 border-b border-border/30">
-                <span className="text-xl">{category.icon}</span>
-                <h3 className="font-mono text-sm font-semibold text-foreground uppercase tracking-wider">
-                  {String(t("skills.categories." + category.id))}
-                </h3>
-              </div>
-
-              {/* Liste des skills */}
+          {categories.map((category, catIndex) => {
+            const Icon = category.icon;
+            return (
               <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
+                key={category.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="flex flex-wrap gap-2"
+                transition={{
+                  duration: 0.5,
+                  delay: catIndex * 0.1,
+                  ease: [0.22, 1, 0.36, 1] as const,
+                }}
+                className="glass rounded-xl p-6 border border-border/50 hover:border-primary/20 transition-colors duration-300"
               >
-                {category.skills.map((skill) => {
-                  const config = levelConfig[skill.level];
-                  return (
-                    <motion.span
-                      key={skill.name}
-                      variants={itemVariants}
-                      className={cn(
-                        "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg",
-                        "border text-xs font-mono font-medium",
-                        "transition-all duration-200 cursor-default",
-                        config.className
-                      )}
-                    >
-                      <span className={cn("w-1.5 h-1.5 rounded-full", config.dotClass)} />
-                      {skill.name}
-                    </motion.span>
-                  );
-                })}
+                {/* Titre de catégorie */}
+                <div className="flex items-center gap-3 mb-4 pb-4 border-b border-border/30">
+                  <Icon className="w-5 h-5 text-primary" />
+                  <h3 className="font-mono text-sm font-semibold text-foreground uppercase tracking-wider">
+                    {String(t("skills.categories." + category.id))}
+                  </h3>
+                </div>
+
+                {/* Liste des skills */}
+                <motion.div
+                  variants={containerVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  className="flex flex-wrap gap-2"
+                >
+                  {category.skills.map((skill) => {
+                    const config = levelConfig[skill.level];
+                    return (
+                      <motion.span
+                        key={skill.name}
+                        variants={itemVariants}
+                        className={cn(
+                          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg",
+                          "border text-xs font-mono font-medium",
+                          "transition-all duration-200 cursor-default",
+                          config.className
+                        )}
+                      >
+                        <span className={cn("w-1.5 h-1.5 rounded-full", config.dotClass)} />
+                        {skill.name}
+                      </motion.span>
+                    );
+                  })}
+                </motion.div>
               </motion.div>
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
