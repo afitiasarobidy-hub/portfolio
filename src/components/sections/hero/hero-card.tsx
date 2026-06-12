@@ -46,21 +46,21 @@ export function HeroCard() {
 
         <AnimatePresence mode="wait">
           {showPhoto ? (
-          <motion.div
+        <motion.div
   key="photo"
   initial={{ opacity: 0, scale: 1.05 }}
   animate={{ opacity: 1, scale: 1 }}
   exit={{ opacity: 0, scale: 0.95 }}
   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-  className="relative w-full h-96 overflow-hidden bg-black/40"
+  className="relative w-full h-64 sm:h-80 md:h-96 overflow-hidden bg-black/40"
 >
- <Image
-  src="/photo.jpeg"
-  fill
-  alt="Fitia Sarobidy"
-  sizes="(max-width: 768px) 100vw, 50vw" 
-  className="object-cover"
-/>
+  <Image
+    src="/photo.jpeg"
+    fill
+    alt="Fitia Sarobidy"
+    sizes="(max-width: 768px) 100vw, 50vw"
+    className="object-cover"
+  />
 </motion.div>
           ) : (
             <motion.div

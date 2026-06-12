@@ -161,20 +161,18 @@ export function ContactSection() {
 
       <div className="relative z-10 max-w-5xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="flex items-center gap-4 mb-12"
-        >
-          <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 border border-primary/30">
-            <Mail className="w-5 h-5 text-primary" />
-          </div>
-          <h2 className="text-3xl font-bold tracking-widest font-mono uppercase">
-            {String(t("contact.title"))}
-          </h2>
-          <div className="flex-1 h-px bg-border/40" />
-        </motion.div>
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.6 }}
+  className="flex items-center gap-4 mb-12"
+>
+  <span className="font-mono text-primary text-sm">04.</span>
+  <h2 className="text-3xl font-bold tracking-widest font-mono">
+    {String(t("contact.title"))}
+  </h2>
+  <div className="flex-1 h-px bg-border/40" />
+</motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* GAUCHE — Répertoire */}
