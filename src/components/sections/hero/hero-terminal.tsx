@@ -26,8 +26,8 @@ const lineColors: Record<TerminalLine["type"], string> = {
   command: "text-primary animate-terminal-cursor",
   output:  "text-foreground",
   comment: "text-muted-foreground",
-  success: "text-emerald-400/80",
-  error:   "text-red-400/80",
+  success: "text-accent/80",
+  error:   "text-destructive",
 };
 
 export function HeroTerminal() {
@@ -45,11 +45,11 @@ export function HeroTerminal() {
       <div className="relative glass rounded-xl overflow-hidden border border-border/50">
 
         {/* Barre de titre terminal */}
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-border/50 bg-card/50">
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-border/60 bg-muted/70">
           {/* Boutons macOS style */}
-          <span className="w-3 h-3 rounded-full bg-red-500/70" />
-          <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
-          <span className="w-3 h-3 rounded-full bg-green-500/70" />
+          <span className="w-3 h-3 rounded-full bg-brand-300/90" />
+          <span className="w-3 h-3 rounded-full bg-brand-500/90" />
+          <span className="w-3 h-3 rounded-full bg-brand-700" />
 
           <span className="ml-2 text-xs font-mono text-muted-foreground">
             ~/portfolio — zsh

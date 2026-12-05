@@ -8,6 +8,7 @@ import {
   Circle,  
   BarChart3, 
   Rocket,
+  BadgeCheck,
   type LucideIcon
 } from "lucide-react";
 import { useI18n } from "@/i18n/context";
@@ -15,8 +16,8 @@ import { cn } from "@/lib/utils";
 
 const stats = [
   { value: "5",  key: "years_study" },
-  { value: "3",   key: "projects_done" },
-  { value: "8+", key: "tech_mastered" },
+  { value: "4",   key: "projects_done" },
+  { value: "25+", key: "tech_mastered" },
   { value: "∞",   key: "passion_code" },
 ];
 
@@ -27,6 +28,7 @@ const traits: { icon: LucideIcon; key: string }[] = [
   { icon: Circle, key: "basketball" },
   { icon: BarChart3, key: "data" },
   { icon: Rocket, key: "innovation" },
+  { icon: BadgeCheck, key: "open" },
 ];
 
 export function AboutSection() {

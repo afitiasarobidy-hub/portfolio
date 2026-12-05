@@ -1,32 +1,36 @@
 {
   "nav": {
     "about": "about",
+    "journey": "journey",
     "skills": "skills",
     "projects": "projects",
     "contact": "contact"
   },
   "hero": {
     "role": "Fullstack Developer",
-    "education": "Master 2 Computer Science",
-    "description": "Versatile developer passionate about web development and software design. Frontend and backend skills, involved in the entire development cycle.",
-    "education_detail": "Currently in Master 2 at ENI Fianarantsoa.",
+    "education": "ENI Fianarantsoa graduate",
+    "description": "Versatile fullstack developer passionate about web development, software design and data quality. I build complete applications, from modelling to production.",
+    "education_detail": "Engineering graduate from ENI Fianarantsoa, with a final internship at CENI Madagascar.",
     "cta_projects": "View my projects",
     "cta_contact": "Contact me",
     "cta_cv": "Download my CV",
-    "social_label": "find me on"
+    "social_label": "find me on",
+    "badge_degree": "Computer Science Engineer",
+    "badge_status": "Open to work"
   },
   "about": {
     "title": "about me",
-    "p1": "I am a fullstack developer passionate about web development and software design. Currently in Master 2 Computer Science at ENI Fianarantsoa, I work on the entire development cycle, from frontend to backend.",
-    "p2": "My journey: Baccalaureate Series D at Saint Joseph Ouvrier Ambalavao, then Bachelor in General Computer Science (2021-2024) and now Master 2 at ENI.",
-    "p3": "I constantly explore new technologies and push the limits of programming through creative personal projects. Music and basketball help me maintain balance between code and life.",
+    "p1": "I am a computer science engineer, graduated from ENI Fianarantsoa, and a fullstack developer. I work across the whole development cycle: analysis, UML modelling, backend, frontend, testing and deployment.",
+    "p2": "During my final internship at CENI Madagascar (the national electoral commission), I designed and built a module to make voter lists more reliable: voter deduplication, anomaly detection and allocation of voters to polling stations, within a Scrum team.",
+    "p3": "I constantly explore new technologies through personal projects. Music and basketball help me keep a balance between code and life. I am now open to new opportunities.",
     "traits": {
       "fullstack": "Fullstack dev",
-      "master2": "Master 2 ENI",
+      "master2": "ENI Engineer",
       "music": "Music lover",
       "basketball": "Basketball",
       "data": "Data & Power BI",
-      "innovation": "Innovation"
+      "innovation": "Innovation",
+      "open": "Open to work"
     },
     "stats": {
       "years_study": "years of study",
@@ -49,7 +53,8 @@
       "backend": "backend",
       "database": "databases",
       "ai-data": "ai & data",
-      "tools": "tools & methods"
+      "tools": "tools & methods",
+      "security": "security & testing"
     }
   },
   "projects": {
@@ -87,7 +92,19 @@
       "fullstack": "fullstack",
       "ai": "ai",
       "data": "data"
-    }
+    },
+    "project4": {
+      "title": "Voter List Reliability Module",
+      "description": "Designed and built a module to make voter lists more reliable for CENI Madagascar: voter data cleaning, deduplication, anomaly detection and allocation of voters to polling stations, with dashboards and an interactive map.",
+      "badge": "Internship · CENI Madagascar",
+      "highlights": {
+        "h1": "Duplicate detection and voter deduplication",
+        "h2": "Anomaly detection and handling (review, correction)",
+        "h3": "Allocation of voters to polling stations, with a Leaflet map",
+        "h4": "Secured API (JWT, bcrypt), pytest tests, Alembic migrations"
+      }
+    },
+    "highlights_label": "key features"
   },
   "contact": {
     "title": "contact",
@@ -115,5 +132,35 @@
     "footer": "built with Next.js · TailwindCSS · Framer Motion · passion",
     "year": "2026",
     "copyright": "all rights reserved."
+  },
+  "journey": {
+    "title": "journey",
+    "current": "latest",
+    "items": {
+      "internship": {
+        "period": "2026",
+        "title": "Final internship — Fullstack developer",
+        "place": "CENI Madagascar",
+        "description": "Designed and built a module to make voter lists more reliable, using FastAPI, React and Oracle Database. Scrum team."
+      },
+      "master": {
+        "period": "2024 — 2026",
+        "title": "Engineering degree in Computer Science (Master 2)",
+        "place": "ENI Fianarantsoa",
+        "description": "Software engineering, databases, information system design and web application development."
+      },
+      "licence": {
+        "period": "2021 — 2024",
+        "title": "Bachelor in General Computer Science",
+        "place": "ENI Fianarantsoa",
+        "description": "Programming fundamentals, algorithms, networks, MERISE and UML modelling."
+      },
+      "bac": {
+        "period": "2021",
+        "title": "Baccalaureate, Series D",
+        "place": "Saint Joseph Ouvrier Ambalavao",
+        "description": "Science track."
+      }
+    }
   }
 }

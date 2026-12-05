@@ -20,12 +20,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "FITIA SAROBIDY — Developpeuse Fullstack & Master 2 Informatique",
+    default: "FITIA SAROBIDY — Ingénieure en informatique & Développeuse Fullstack",
     template: "%s | FITIA SAROBIDY",
   },
   description:
-    "Developpeuse fullstack passionnee par le developpement web et la conception logicielle. Master 2 Informatique a l'ENI Fianarantsoa.",
+    "Ingénieure en informatique diplômée de l'ENI Fianarantsoa et développeuse fullstack. Stage à la CENI Madagascar : module de fiabilisation des listes électorales.",
   keywords: [
+    "Ingénieure en informatique",
     "Developpeuse Fullstack",
     "React",
     "Next.js",
@@ -33,6 +34,8 @@ export const metadata: Metadata = {
     "Python",
     "PHP",
     "Power BI",
+    "Oracle",
+    "CENI Madagascar",
     "ENI Fianarantsoa",
     "Madagascar",
     "Portfolio",
@@ -43,8 +46,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     url: "https://sarobidy.dev",
-    title: "FITIA SAROBIDY — Developpeuse Fullstack",
-    description: "Developpeuse fullstack, Master 2 Informatique ENI Fianarantsoa.",
+    title: "FITIA SAROBIDY — Ingénieure en informatique",
+    description: "Ingénieure en informatique (ENI Fianarantsoa) et développeuse fullstack.",
     siteName: "FITIA SAROBIDY Portfolio",
   },
   twitter: {
@@ -64,14 +67,14 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} dark`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-background font-sans antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
+          defaultTheme="light"
+          forcedTheme="light"
           disableTransitionOnChange
         >
           <SmoothScrollProvider>

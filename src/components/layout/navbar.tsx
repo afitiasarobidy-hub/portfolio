@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { label: "about",    href: "#about"    },
+  { label: "journey",  href: "#journey"  },
   { label: "skills",   href: "#skills"   },
   { label: "projects", href: "#projects" },
   { label: "contact",  href: "#contact"  },
@@ -52,7 +53,7 @@ export function Navbar() {
           "w-auto max-w-full",
           isScrolled
             ? "glass border border-border/50 shadow-lg"
-            : "bg-black/30 border border-border/20"
+            : "bg-background/70 border border-border/40 backdrop-blur-sm"
         )}
       >
         {/* Logo  */}

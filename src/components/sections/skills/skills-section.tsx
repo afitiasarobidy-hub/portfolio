@@ -8,6 +8,7 @@ import {
   Database,
   Brain,
   Wrench,
+  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 import { useI18n } from "@/i18n/context";
@@ -46,6 +47,9 @@ const categories: SkillCategory[] = [
       { name: "React.js", level: "intermediate" },
       { name: "Next.js", level: "intermediate" },
       { name: "TailwindCSS", level: "advanced" },
+      { name: "Vite", level: "intermediate" },
+      { name: "Recharts", level: "intermediate" },
+      { name: "Leaflet", level: "intermediate" },
       { name: "Framer Motion", level: "intermediate" },
     ],
   },
@@ -53,7 +57,10 @@ const categories: SkillCategory[] = [
     id: "backend",
     icon: Server,
     skills: [
-      { name: "FastAPI", level: "intermediate" },
+      { name: "FastAPI", level: "advanced" },
+      { name: "SQLAlchemy", level: "intermediate" },
+      { name: "Alembic", level: "intermediate" },
+      { name: "Pydantic", level: "intermediate" },
       { name: "Flask", level: "intermediate" },
       { name: "Django", level: "intermediate" },
       { name: "Express.js", level: "intermediate" },
@@ -65,6 +72,8 @@ const categories: SkillCategory[] = [
     skills: [
       { name: "MySQL", level: "advanced" },
       { name: "PostgreSQL", level: "intermediate" },
+      { name: "Oracle Database", level: "intermediate" },
+      { name: "SQL Developer", level: "intermediate" },
     ],
   },
   {
@@ -79,15 +88,27 @@ const categories: SkillCategory[] = [
     ],
   },
   {
+    id: "security",
+    icon: ShieldCheck,
+    skills: [
+      { name: "JWT", level: "intermediate" },
+      { name: "bcrypt", level: "intermediate" },
+      { name: "pytest", level: "intermediate" },
+    ],
+  },
+  {
     id: "tools",
     icon: Wrench,
     skills: [
-      { name: "Git", level: "intermediate" },
+      { name: "Git / GitHub", level: "intermediate" },
+      { name: "VS Code", level: "advanced" },
       { name: "WebSockets", level: "intermediate" },
       { name: "Socket.io", level: "intermediate" },
       { name: "MERISE", level: "advanced" },
       { name: "UML", level: "advanced" },
-      { name: "Agile", level: "intermediate" },
+      { name: "Visual Paradigm", level: "intermediate" },
+      { name: "Scrum", level: "intermediate" },
+      { name: "Trello", level: "intermediate" },
     ],
   },
 ];
@@ -144,7 +165,7 @@ export function SkillsSection() {
           transition={{ duration: 0.6 }}
           className="flex items-center gap-4 mb-16"
         >
-          <span className="font-mono text-primary text-sm">02.</span>
+          <span className="font-mono text-primary text-sm">03.</span>
           <h2 className="text-3xl font-bold">{String(t("skills.title"))}</h2>
           <div className="flex-1 h-px bg-border/50" />
         </motion.div>

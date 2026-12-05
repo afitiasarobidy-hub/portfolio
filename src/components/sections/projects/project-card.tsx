@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Check, Briefcase, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import { cn } from "@/lib/utils";
 import { useState, useEffect, useCallback } from "react";
@@ -26,15 +26,19 @@ interface ProjectCardProps {
   featured?: boolean;
   year: number;
   index: number;
+  badge?: string;
+  highlights?: string[];
+  highlightsLabel?: string;
+  placeholderIcon?: LucideIcon;
 }
 
 const categoryColors: { [key: string]: string } = {
-  devops: "text-cyan-400",
-  ai: "text-purple-400",
+  devops: "text-cyan-800",
+  ai: "text-accent",
   fullstack: "text-primary",
-  infrastructure: "text-blue-400",
-  security: "text-red-400",
-  data: "text-pink-400",
+  infrastructure: "text-blue-800",
+  security: "text-destructive",
+  data: "text-stone-600",
 };
 
 export function ProjectCard({
@@ -48,6 +52,10 @@ export function ProjectCard({
   video,
   carousel,
   featured,
+  badge,
+  highlights,
+  highlightsLabel,
+  placeholderIcon: PlaceholderIcon,
 }: ProjectCardProps) {
   const { t } = useI18n();
   const categoryColor = categoryColors[category];
@@ -107,7 +115,7 @@ export function ProjectCard({
     ...(video ? [{ type: "video" as const, src: video }] : []),
   ];
 
-  const hasMedia = carousel || video;
+  const hasMedia = (carousel && carousel.length > 0) || video;
 
   return (
     <>
@@ -156,12 +164,12 @@ export function ProjectCard({
                   <img
                     src={slide.src}
                     alt={title + " screenshot " + (i + 1)}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 </motion.div>
               ))}
 
-              <div className="absolute inset-0 bg-black/30" />
+              <div className="absolute inset-0 bg-black/5" />
 
               {carousel.length > 1 && (
                 <>
@@ -242,11 +250,35 @@ export function ProjectCard({
 
           {/* Fallback si aucun media */}
           {!hasMedia && (
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-primary/5" />
+            <>
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-primary/5" />
+              {PlaceholderIcon && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="absolute w-40 h-40 rounded-full bg-primary/15 blur-3xl" />
+                  <div className="relative flex flex-col items-center gap-4">
+                    <div className="w-20 h-20 rounded-2xl glass border border-primary/30 flex items-center justify-center glow-sm group-hover:scale-105 transition-transform duration-500">
+                      <PlaceholderIcon className="w-10 h-10 text-primary" />
+                    </div>
+                    <span className="font-mono text-xs text-muted-foreground tracking-wider uppercase">
+                      {title}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+
+          {badge && (
+            <div className="absolute top-4 left-4 z-10">
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-primary bg-card/95 border border-primary/30 shadow-sm px-2.5 py-1 rounded-full backdrop-blur-sm">
+                <Briefcase className="w-3 h-3" />
+                {badge}
+              </span>
+            </div>
           )}
 
           <div className="absolute top-4 right-4 z-10">
-            <span className="text-xs font-mono text-muted-foreground bg-black/50 px-2 py-1 rounded-full">
+            <span className="text-xs font-mono text-foreground bg-card/90 border border-border/50 px-2 py-1 rounded-full">
               {year}
             </span>
           </div>
@@ -262,9 +294,35 @@ export function ProjectCard({
             </span>
           </div>
 
-          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+          <p
+            className={cn(
+              "text-sm text-muted-foreground leading-relaxed",
+              !highlights && "line-clamp-2"
+            )}
+          >
             {description}
           </p>
+
+          {highlights && highlights.length > 0 && (
+            <div className="pt-1">
+              {highlightsLabel && (
+                <p className="text-xs font-mono uppercase text-primary/80 mb-2">
+                  {highlightsLabel}
+                </p>
+              )}
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                {highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-sm text-muted-foreground"
+                  >
+                    <Check className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-1.5 pt-1">
             {stack.map((tech) => (

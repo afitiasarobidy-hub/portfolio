@@ -21,10 +21,10 @@ export function HeroCard() {
 
       <div className="relative glass rounded-xl overflow-hidden border border-border/50">
 
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-border/50 bg-card/50">
-          <span className="w-3 h-3 rounded-full bg-red-500/70" />
-          <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
-          <span className="w-3 h-3 rounded-full bg-green-500/70" />
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-border/60 bg-muted/70">
+          <span className="w-3 h-3 rounded-full bg-brand-300/90" />
+          <span className="w-3 h-3 rounded-full bg-brand-500/90" />
+          <span className="w-3 h-3 rounded-full bg-brand-700" />
           <span className="ml-2 text-xs font-mono text-muted-foreground">
             {showPhoto ? "photo.jpeg" : "profile.tsx"}
           </span>
@@ -72,39 +72,42 @@ export function HeroCard() {
               className="p-4 font-mono text-xs sm:text-sm space-y-1"
             >
               <div className="text-muted-foreground">
-                <span className="text-purple-400">const</span>{" "}
+                <span className="text-accent">const</span>{" "}
                 <span className="text-primary">developer</span> = {"{"}
               </div>
               <div className="pl-4 text-muted-foreground">
-                name: <span className="text-emerald-400">&apos;FITIA SAROBIDY&apos;</span>,
+                name: <span className="text-accent">&apos;FITIA SAROBIDY&apos;</span>,
               </div>
               <div className="pl-4 text-muted-foreground">
-                role: <span className="text-emerald-400">&apos;Fullstack Developer&apos;</span>,
+                role: <span className="text-accent">&apos;Fullstack Developer&apos;</span>,
               </div>
               <div className="pl-4 text-muted-foreground">
-                education: <span className="text-emerald-400">&apos;Master 2 Informatique&apos;</span>,
+                education: <span className="text-accent">&apos;Ingénieure en informatique&apos;</span>,
               </div>
               <div className="pl-4 text-muted-foreground">
-                school: <span className="text-emerald-400">&apos;ENI Fianarantsoa&apos;</span>,
+                school: <span className="text-accent">&apos;ENI Fianarantsoa&apos;</span>,
               </div>
               <div className="pl-4 text-muted-foreground">
-                location: <span className="text-emerald-400">&apos;Madagascar&apos;</span>,
+                internship: <span className="text-accent">&apos;CENI Madagascar&apos;</span>,
+              </div>
+              <div className="pl-4 text-muted-foreground">
+                location: <span className="text-accent">&apos;Madagascar&apos;</span>,
               </div>
               <div className="pl-4 text-muted-foreground">stack: [</div>
               <div className="pl-8 text-muted-foreground">
-                <span className="text-emerald-400">&apos;React&apos;</span>,{" "}
-                <span className="text-emerald-400">&apos;Next.js&apos;</span>,{" "}
-                <span className="text-emerald-400">&apos;FastAPI&apos;</span>,
+                <span className="text-accent">&apos;React&apos;</span>,{" "}
+                <span className="text-accent">&apos;Next.js&apos;</span>,{" "}
+                <span className="text-accent">&apos;FastAPI&apos;</span>,
               </div>
               <div className="pl-8 text-muted-foreground">
-                <span className="text-emerald-400">&apos;Python&apos;</span>,{" "}
-                <span className="text-emerald-400">&apos;PHP&apos;</span>,{" "}
-                <span className="text-emerald-400">&apos;Power BI&apos;</span>
+                <span className="text-accent">&apos;Python&apos;</span>,{" "}
+                <span className="text-accent">&apos;PHP&apos;</span>,{" "}
+                <span className="text-accent">&apos;Power BI&apos;</span>
               </div>
               <div className="pl-4 text-muted-foreground">],</div>
               <div className="pl-4 text-muted-foreground">
                 passion:{" "}
-                <span className="text-emerald-400">
+                <span className="text-accent">
                   &apos;Creer des solutions innovantes&apos;
                 </span>
                 ,

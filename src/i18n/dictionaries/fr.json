@@ -1,32 +1,36 @@
 {
   "nav": {
     "about": "a propos",
+    "journey": "parcours",
     "skills": "competences",
     "projects": "projets",
     "contact": "contact"
   },
   "hero": {
     "role": "Développeuse Fullstack",
-    "education": "Master 2 Informatique",
-    "description": "Développeuse polyvalente passionnée par le développement web et la conception logicielle. Compétences frontend et backend, impliquée dans tout le cycle de développement.",
-    "education_detail": "Actuellement en Master 2 à l'ENI Fianarantsoa.",
+    "education": "Diplômée de l'ENI Fianarantsoa",
+    "description": "Développeuse fullstack polyvalente, passionnée par le développement web, la conception logicielle et la qualité des données. Je conçois des applications complètes, de la modélisation à la mise en production.",
+    "education_detail": "Ingénieure diplômée de l'ENI Fianarantsoa, avec un stage de fin d'études à la CENI Madagascar.",
     "cta_projects": "Voir mes projets",
     "cta_contact": "Me contacter",
     "cta_cv": "Télécharger mon CV",
-    "social_label": "retrouvez-moi sur"
+    "social_label": "retrouvez-moi sur",
+    "badge_degree": "Ingénieure en informatique",
+    "badge_status": "Ouverte aux opportunités"
   },
   "about": {
     "title": "a propos",
-    "p1": "Je suis développeuse fullstack passionnée par le développement web et la conception logicielle. Actuellement en Master 2 Informatique à l'ENI Fianarantsoa, j'interviens sur l'ensemble du cycle de développement, du frontend au backend.",
-    "p2": "Mon parcours : Baccalauréat Série D au Saint Joseph Ouvrier Ambalavao, puis Licence en Informatique Générale (2021-2024) et maintenant Master 2 à l'ENI.",
-    "p3": "J'explore constamment de nouvelles technologies et repousse les limites de la programmation à travers des projets personnels créatifs. La musique et le basketball m'aident à maintenir l'équilibre entre le code et la vie.",
+    "p1": "Je suis ingénieure en informatique, diplômée de l'ENI Fianarantsoa, et développeuse fullstack. J'interviens sur l'ensemble du cycle de développement : analyse, modélisation UML, backend, frontend, tests et déploiement.",
+    "p2": "Mon stage de fin d'études à la CENI Madagascar m'a permis de concevoir et de mettre en œuvre un module de fiabilisation des listes électorales : déduplication des électeurs, détection d'anomalies et répartition par bureau de vote, dans une équipe Scrum.",
+    "p3": "J'explore constamment de nouvelles technologies à travers des projets personnels. La musique et le basketball m'aident à garder l'équilibre entre le code et la vie. Je suis aujourd'hui disponible pour de nouvelles opportunités.",
     "traits": {
       "fullstack": "Dév. Fullstack",
-      "master2": "Master 2 ENI",
+      "master2": "Ingénieure ENI",
       "music": "Mélomane",
       "basketball": "Basketball",
       "data": "Data & Power BI",
-      "innovation": "Innovation"
+      "innovation": "Innovation",
+      "open": "Disponible"
     },
     "stats": {
       "years_study": "années d'études",
@@ -49,7 +53,8 @@
       "backend": "backend",
       "database": "bases de données",
       "ai-data": "ia & données",
-      "tools": "outils & méthodes"
+      "tools": "outils & méthodes",
+      "security": "sécurité & tests"
     }
   },
   "projects": {
@@ -87,7 +92,19 @@
       "fullstack": "fullstack",
       "ai": "ia",
       "data": "données"
-    }
+    },
+    "project4": {
+      "title": "Fiabilisation des listes électorales",
+      "description": "Conception et mise en œuvre d'un module de fiabilisation des listes électorales pour la CENI Madagascar : nettoyage des données électeurs, déduplication, détection d'anomalies et répartition des électeurs par bureau de vote, avec tableaux de bord et carte interactive.",
+      "badge": "Stage · CENI Madagascar",
+      "highlights": {
+        "h1": "Détection des doublons et déduplication des électeurs",
+        "h2": "Détection et gestion des anomalies (validation, correction)",
+        "h3": "Répartition des électeurs par bureau de vote, avec carte Leaflet",
+        "h4": "API sécurisée (JWT, bcrypt), tests pytest, migrations Alembic"
+      }
+    },
+    "highlights_label": "fonctionnalités clés"
   },
   "contact": {
     "title": "contact",
@@ -115,5 +132,35 @@
     "footer": "construit avec Next.js / TailwindCSS / Framer Motion / passion",
     "year": "2026",
     "copyright": "tous droits reserves."
+  },
+  "journey": {
+    "title": "parcours",
+    "current": "récent",
+    "items": {
+      "internship": {
+        "period": "2026",
+        "title": "Stage de fin d'études — Développeuse fullstack",
+        "place": "CENI Madagascar",
+        "description": "Conception et mise en œuvre d'un module de fiabilisation des listes électorales avec FastAPI, React et Oracle Database. Travail en méthode Scrum."
+      },
+      "master": {
+        "period": "2024 — 2026",
+        "title": "Diplôme d'ingénieur en informatique (Master 2)",
+        "place": "ENI Fianarantsoa",
+        "description": "Génie logiciel, bases de données, conception de systèmes d'information et développement d'applications web."
+      },
+      "licence": {
+        "period": "2021 — 2024",
+        "title": "Licence en Informatique Générale",
+        "place": "ENI Fianarantsoa",
+        "description": "Bases de la programmation, algorithmique, réseaux, modélisation MERISE et UML."
+      },
+      "bac": {
+        "period": "2021",
+        "title": "Baccalauréat Série D",
+        "place": "Saint Joseph Ouvrier Ambalavao",
+        "description": "Filière scientifique."
+      }
+    }
   }
 }

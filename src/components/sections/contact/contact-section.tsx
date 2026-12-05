@@ -167,7 +167,7 @@ export function ContactSection() {
   transition={{ duration: 0.6 }}
   className="flex items-center gap-4 mb-12"
 >
-  <span className="font-mono text-primary text-sm">04.</span>
+  <span className="font-mono text-primary text-sm">05.</span>
   <h2 className="text-3xl font-bold tracking-widest font-mono">
     {String(t("contact.title"))}
   </h2>
@@ -186,8 +186,8 @@ export function ContactSection() {
             <div className="flex items-center justify-between px-4 py-3 border-b border-border/40 bg-muted/20">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
                 </span>
                 <span className="font-mono text-xs font-semibold tracking-widest text-foreground uppercase">
                   {String(t("contact.directory"))}
@@ -237,7 +237,7 @@ export function ContactSection() {
                         className="flex items-center gap-1 px-2 py-1 rounded text-[10px] font-mono border border-border/50 hover:border-primary/40 text-muted-foreground hover:text-foreground transition-colors"
                       >
                         {copied === entry.id ? (
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-emerald-700" />
                         ) : (
                           <Copy className="w-3 h-3" />
                         )}
@@ -274,9 +274,9 @@ export function ContactSection() {
           >
             <div className="flex items-center gap-3 px-4 py-3 border-b border-border/40 bg-muted/20">
               <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-red-500/80" />
-                <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                <span className="w-3 h-3 rounded-full bg-green-500/80" />
+                <span className="w-3 h-3 rounded-full bg-brand-300/90" />
+                <span className="w-3 h-3 rounded-full bg-brand-500/90" />
+                <span className="w-3 h-3 rounded-full bg-brand-700" />
               </div>
               <span className="font-mono text-xs text-muted-foreground flex-1 text-center truncate">
                 {email}:~/mail
@@ -336,7 +336,7 @@ export function ContactSection() {
               </div>
 
               {error && (
-                <p className="font-mono text-xs text-red-400 -mt-2">{error}</p>
+                <p className="font-mono text-xs text-destructive -mt-2">{error}</p>
               )}
 
               <button
@@ -346,7 +346,7 @@ export function ContactSection() {
                   "w-full py-3 rounded-lg font-mono text-sm font-semibold tracking-wider",
                   "flex items-center justify-center gap-2 transition-all duration-300",
                   sent
-                    ? "bg-emerald-500 text-white"
+                    ? "bg-emerald-700 text-white"
                     : "bg-primary text-primary-foreground hover:bg-primary/80 active:scale-[0.98]",
                   (sending || sent) && "cursor-not-allowed"
                 )}

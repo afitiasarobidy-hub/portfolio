@@ -24,9 +24,45 @@ interface ProjectData {
   carousel?: { src: string }[];
   featured?: boolean;
   year: number;
+  hasBadge?: boolean;
+  highlights?: string[];
 }
 
 const projectsData: Record<string, ProjectData> = {
+  project4: {
+    stack: [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "Alembic",
+      "Pydantic",
+      "React",
+      "TypeScript",
+      "Vite",
+      "TailwindCSS",
+      "Recharts",
+      "Leaflet",
+      "Oracle Database XE",
+      "JWT",
+      "bcrypt",
+      "pytest",
+      "UML",
+      "Scrum",
+    ],
+    category: "fullstack",
+    status: "production",
+    featured: true,
+    year: 2026,
+    hasBadge: true,
+    highlights: ["h1", "h2", "h3", "h4"],
+    carousel: [
+      { src: "/ceni-dashboard.png" },
+      { src: "/ceni-doublons.png" },
+      { src: "/ceni-anomalies.png" },
+      { src: "/ceni-electeurs.png" },
+      { src: "/ceni-bureau-vote.png" },
+    ],
+  },
   project1: {
     stack: ["HTML", "CSS", "JavaScript", "PHP", "TailwindCSS", "MySQL", "UML"],
     category: "fullstack",
@@ -63,7 +99,7 @@ export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState("all");
   const { t } = useI18n();
 
-  const projectKeys = ["project1", "project2", "project3"];
+  const projectKeys = ["project4", "project1", "project2", "project3"];
 
   const filteredProjects = projectKeys.filter((key) => {
     if (activeFilter === "all") return true;
@@ -80,7 +116,7 @@ export function ProjectsSection() {
           transition={{ duration: 0.6 }}
           className="flex items-center gap-4 mb-12"
         >
-          <span className="font-mono text-primary text-sm">03.</span>
+          <span className="font-mono text-primary text-sm">04.</span>
           <h2 className="text-3xl font-bold">{String(t("projects.title"))}</h2>
           <div className="flex-1 h-px bg-border/50" />
         </motion.div>
@@ -133,6 +169,11 @@ export function ProjectsSection() {
                   featured={data.featured}
                   year={data.year}
                   index={index}
+                  badge={data.hasBadge ? String(t("projects." + key + ".badge")) : undefined}
+                  highlights={data.highlights?.map((h) =>
+                    String(t("projects." + key + ".highlights." + h))
+                  )}
+                  highlightsLabel={String(t("projects.highlights_label"))}
                 />
               );
             })}
