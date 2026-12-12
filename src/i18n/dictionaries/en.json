@@ -29,24 +29,18 @@
       "music": "Music lover",
       "basketball": "Basketball",
       "data": "Data & Power BI",
-      "innovation": "Innovation",
-      "open": "Open to work"
+      "open": "Open to work",
+      "dataquality": "Data quality"
     },
     "stats": {
       "years_study": "years of study",
       "projects_done": "projects completed",
       "tech_mastered": "technologies mastered",
-      "passion_code": "passion for code"
+      "voters": "voter records processed (CENI internship)"
     }
   },
   "skills": {
     "title": "skills",
-    "level_label": "level",
-    "levels": {
-      "expert": "expert",
-      "advanced": "advanced",
-      "intermediate": "intermediate"
-    },
     "categories": {
       "languages": "languages",
       "frontend": "frontend",
@@ -69,15 +63,26 @@
     },
     "project1": {
       "title": "School Management",
-      "description": "Complete school management application. Centralization of student data, courses, grades and payments. Automated tuition tracking and teacher salary management."
+      "description": "Complete school management application. Centralization of student data, courses, grades and payments. Automated tuition tracking and teacher salary management.",
+      "images": {
+        "i1": "Entering and tracking student grades by semester",
+        "i2": "Payment management: tuition fees due, paid and pending",
+        "i3": "Reports and statistics: payment breakdown and revenue by fee type"
+      }
     },
     "project2": {
       "title": "Task AI Assistant",
-      "description": "Intelligent task management application with AI assistance integration. Real-time task planning and tracking with automatic suggestions and AI prioritization."
+      "description": "Intelligent task management application with AI assistance integration. Real-time task planning and tracking with automatic suggestions and AI prioritization.",
+      "images": {
+        "video": "Video demo of the task AI assistant"
+      }
     },
     "project3": {
       "title": "Dashboard Analytics",
-      "description": "Interactive dashboard for data analysis with Power BI and Excel. Dynamic visualization of key indicators (KPI) and data analysis for decision making."
+      "description": "Interactive dashboard for data analysis with Power BI and Excel. Dynamic visualization of key indicators (KPI) and data analysis for decision making.",
+      "images": {
+        "i1": "Power BI dashboard analysing tourism in the Haute Matsiatra region"
+      }
     },
     "status": {
       "production": "live",
@@ -102,9 +107,26 @@
         "h2": "Anomaly detection and handling (review, correction)",
         "h3": "Allocation of voters to polling stations, with a Leaflet map",
         "h4": "Secured API (JWT, bcrypt), pytest tests, Alembic migrations"
+      },
+      "images": {
+        "i1": "Module dashboard: registered voters, duplicates, anomalies and polling stations",
+        "i2": "Duplicate analysis grouped into certain, probable and weak matches",
+        "i3": "Voter register anomalies grouped by severity",
+        "i4": "Voter list filtered by region, district and fokontany (personal data blurred)",
+        "i5": "Polling station details with its registered voters (personal data blurred)"
       }
     },
-    "highlights_label": "key features"
+    "highlights_label": "key features",
+    "media": {
+      "images": "View screenshots ({n})",
+      "video": "Watch the video demo",
+      "image": "View screenshot"
+    },
+    "code": {
+      "private": "Private source code",
+      "confidential": "Confidential code — owned by CENI",
+      "contact": "Let's talk"
+    }
   },
   "contact": {
     "title": "contact",
@@ -117,19 +139,19 @@
     "github": "github",
     "githubValue": "github.com/afitiasarobidy-hub",
     "linkedin": "linkedin",
-    "linkedinValue": "linkedin.com/in/adelaïde-fitia-sarobidy",
+    "linkedinValue": "linkedin.com/in/adelaïde-euphrasie-fitia-sarobidy-0105743b6",
     "emailBtn": "MAIL",
     "copy": "COPY",
     "copied": "OK",
     "nameLabel": "> NAME",
-    "namePlaceholder": "Your name ...",
+    "namePlaceholder": "Your name…",
     "emailPlaceholder": "your@email.com",
     "messageLabel": "> MESSAGE",
-    "messagePlaceholder": "Your message ...",
+    "messagePlaceholder": "Your message…",
     "sendBtn": "> Send",
-    "sending": "SENDING...",
+    "sending": "SENDING…",
     "sent": "SENT!",
-    "footer": "built with Next.js · TailwindCSS · Framer Motion · passion",
+    "footer": "designed and built with Next.js · TailwindCSS · Framer Motion",
     "year": "2026",
     "copyright": "all rights reserved."
   },
@@ -138,7 +160,7 @@
     "current": "latest",
     "items": {
       "internship": {
-        "period": "2026",
+        "period": "June — October 2026",
         "title": "Final internship — Fullstack developer",
         "place": "CENI Madagascar",
         "description": "Designed and built a module to make voter lists more reliable, using FastAPI, React and Oracle Database. Scrum team."

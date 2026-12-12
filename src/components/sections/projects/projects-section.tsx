@@ -21,10 +21,11 @@ interface ProjectData {
   status: "production" | "development";
   github?: string;
   video?: string;
-  carousel?: { src: string }[];
+  carousel?: { src: string; alt: string }[];
   featured?: boolean;
   year: number;
   hasBadge?: boolean;
+  code: "private" | "confidential";
   highlights?: string[];
 }
 
@@ -54,13 +55,14 @@ const projectsData: Record<string, ProjectData> = {
     featured: true,
     year: 2026,
     hasBadge: true,
+    code: "confidential",
     highlights: ["h1", "h2", "h3", "h4"],
     carousel: [
-      { src: "/ceni-dashboard.png" },
-      { src: "/ceni-doublons.png" },
-      { src: "/ceni-anomalies.png" },
-      { src: "/ceni-electeurs.png" },
-      { src: "/ceni-bureau-vote.png" },
+      { src: "/ceni-dashboard.png", alt: "i1" },
+      { src: "/ceni-doublons.png", alt: "i2" },
+      { src: "/ceni-anomalies.png", alt: "i3" },
+      { src: "/ceni-electeurs.png", alt: "i4" },
+      { src: "/ceni-bureau-vote.png", alt: "i5" },
     ],
   },
   project1: {
@@ -69,10 +71,11 @@ const projectsData: Record<string, ProjectData> = {
     status: "production",
     featured: true,
     year: 2024,
+    code: "private",
     carousel: [
-      { src: "/note.png" },
-      { src: "/ecolage.png" },
-      { src: "/rapport.png" },
+      { src: "/note.png", alt: "i1" },
+      { src: "/ecolage.png", alt: "i2" },
+      { src: "/rapport.png", alt: "i3" },
     ],
   },
   project2: {
@@ -80,6 +83,7 @@ const projectsData: Record<string, ProjectData> = {
     category: "ai",
     status: "development",
     video: "/Taskflow.mp4",
+    code: "private",
     featured: true,
     year: 2025,
   },
@@ -87,10 +91,11 @@ const projectsData: Record<string, ProjectData> = {
     stack: ["Power BI", "Excel", "pandas", "numpy", "Python"],
     category: "data",
     status: "production",
-    year: 2026,
+    year: 2025,
     featured: true,
+    code: "private",
     carousel: [
-      { src: "/dashboard.png" },
+      { src: "/dashboard.png", alt: "i1" },
     ],
   },
 };
@@ -165,7 +170,12 @@ export function ProjectsSection() {
                   status={data.status}
                   github={data.github}
                   video={data.video}
-                  carousel={data.carousel}
+                  carousel={data.carousel?.map((img) => ({
+                    src: img.src,
+                    alt: String(t("projects." + key + ".images." + img.alt)),
+                  }))}
+                  code={data.code}
+                  videoLabel={data.video ? String(t("projects." + key + ".images.video")) : undefined}
                   featured={data.featured}
                   year={data.year}
                   index={index}

@@ -7,7 +7,7 @@ import {
   Music, 
   Circle,  
   BarChart3, 
-  Rocket,
+  ShieldCheck,
   BadgeCheck,
   type LucideIcon
 } from "lucide-react";
@@ -18,7 +18,7 @@ const stats = [
   { value: "5",  key: "years_study" },
   { value: "4",   key: "projects_done" },
   { value: "25+", key: "tech_mastered" },
-  { value: "∞",   key: "passion_code" },
+  { value: "3,8 M", key: "voters" },
 ];
 
 const traits: { icon: LucideIcon; key: string }[] = [
@@ -27,7 +27,7 @@ const traits: { icon: LucideIcon; key: string }[] = [
   { icon: Music, key: "music" },
   { icon: Circle, key: "basketball" },
   { icon: BarChart3, key: "data" },
-  { icon: Rocket, key: "innovation" },
+  { icon: ShieldCheck, key: "dataquality" },
   { icon: BadgeCheck, key: "open" },
 ];
 

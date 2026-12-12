@@ -106,9 +106,9 @@ export function HeroCard() {
               </div>
               <div className="pl-4 text-muted-foreground">],</div>
               <div className="pl-4 text-muted-foreground">
-                passion:{" "}
+                focus:{" "}
                 <span className="text-accent">
-                  &apos;Creer des solutions innovantes&apos;
+                  &apos;Fiabilité des données &amp; applications web&apos;
                 </span>
                 ,
               </div>

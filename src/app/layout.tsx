@@ -20,14 +20,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "FITIA SAROBIDY — Ingénieure en informatique & Développeuse Fullstack",
+    default: "FITIA SAROBIDY — Ingénieure en informatique",
     template: "%s | FITIA SAROBIDY",
   },
   description:
     "Ingénieure en informatique diplômée de l'ENI Fianarantsoa et développeuse fullstack. Stage à la CENI Madagascar : module de fiabilisation des listes électorales.",
   keywords: [
     "Ingénieure en informatique",
-    "Developpeuse Fullstack",
+    "Développeuse Fullstack",
     "React",
     "Next.js",
     "FastAPI",
@@ -45,14 +45,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    url: "https://sarobidy.dev",
+    url: "https://fitia-sarobidy.vercel.app",
     title: "FITIA SAROBIDY — Ingénieure en informatique",
     description: "Ingénieure en informatique (ENI Fianarantsoa) et développeuse fullstack.",
     siteName: "FITIA SAROBIDY Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "FITIA SAROBIDY — Developpeuse Fullstack",
+    title: "FITIA SAROBIDY — Ingénieure en informatique",
+    description: "Ingénieure en informatique (ENI Fianarantsoa) et développeuse fullstack.",
     creator: "@fitiasarobidy",
   },
   robots: {

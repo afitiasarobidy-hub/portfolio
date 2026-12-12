@@ -1,8 +1,8 @@
 {
   "nav": {
-    "about": "a propos",
+    "about": "à propos",
     "journey": "parcours",
-    "skills": "competences",
+    "skills": "compétences",
     "projects": "projets",
     "contact": "contact"
   },
@@ -19,7 +19,7 @@
     "badge_status": "Ouverte aux opportunités"
   },
   "about": {
-    "title": "a propos",
+    "title": "à propos",
     "p1": "Je suis ingénieure en informatique, diplômée de l'ENI Fianarantsoa, et développeuse fullstack. J'interviens sur l'ensemble du cycle de développement : analyse, modélisation UML, backend, frontend, tests et déploiement.",
     "p2": "Mon stage de fin d'études à la CENI Madagascar m'a permis de concevoir et de mettre en œuvre un module de fiabilisation des listes électorales : déduplication des électeurs, détection d'anomalies et répartition par bureau de vote, dans une équipe Scrum.",
     "p3": "J'explore constamment de nouvelles technologies à travers des projets personnels. La musique et le basketball m'aident à garder l'équilibre entre le code et la vie. Je suis aujourd'hui disponible pour de nouvelles opportunités.",
@@ -29,24 +29,18 @@
       "music": "Mélomane",
       "basketball": "Basketball",
       "data": "Data & Power BI",
-      "innovation": "Innovation",
-      "open": "Disponible"
+      "open": "Disponible",
+      "dataquality": "Qualité des données"
     },
     "stats": {
       "years_study": "années d'études",
       "projects_done": "projets réalisés",
       "tech_mastered": "technologies maîtrisées",
-      "passion_code": "passion pour le code"
+      "voters": "électeurs dans le registre traité (stage CENI)"
     }
   },
   "skills": {
-    "title": "competences",
-    "level_label": "niveau",
-    "levels": {
-      "expert": "expert",
-      "advanced": "avance",
-      "intermediate": "intermediaire"
-    },
+    "title": "compétences",
     "categories": {
       "languages": "langages",
       "frontend": "frontend",
@@ -65,19 +59,30 @@
       "all": "tous",
       "fullstack": "fullstack",
       "ai": "ia",
-      "data": "donnees"
+      "data": "données"
     },
     "project1": {
       "title": "Gestion Scolaire",
-      "description": "Application complète de gestion scolaire. Centralisation des données élèves, cours, notes et paiements. Suivi automatisé des frais de scolarité et gestion des salaires enseignants."
+      "description": "Application complète de gestion scolaire. Centralisation des données élèves, cours, notes et paiements. Suivi automatisé des frais de scolarité et gestion des salaires enseignants.",
+      "images": {
+        "i1": "Saisie et suivi des notes des étudiants par semestre",
+        "i2": "Gestion des paiements : écolages dus, payés et en attente",
+        "i3": "Rapports et statistiques : répartition des paiements et revenus par type de frais"
+      }
     },
     "project2": {
       "title": "Assistant IA de Tâches",
-      "description": "Application de gestion de tâches intelligente avec intégration d'assistance IA. Planification et suivi des tâches en temps réel avec suggestions automatiques et priorisation par IA."
+      "description": "Application de gestion de tâches intelligente avec intégration d'assistance IA. Planification et suivi des tâches en temps réel avec suggestions automatiques et priorisation par IA.",
+      "images": {
+        "video": "Démonstration vidéo de l'assistant IA de tâches"
+      }
     },
     "project3": {
       "title": "Dashboard Analytics",
-      "description": "Tableau de bord interactif pour l'analyse de données avec Power BI et Excel. Visualisation dynamique des indicateurs clés (KPI) et analyse des données pour la prise de décision."
+      "description": "Tableau de bord interactif pour l'analyse de données avec Power BI et Excel. Visualisation dynamique des indicateurs clés (KPI) et analyse des données pour la prise de décision.",
+      "images": {
+        "i1": "Tableau de bord Power BI de l'analyse du tourisme en Haute Matsiatra"
+      }
     },
     "status": {
       "production": "en ligne",
@@ -102,14 +107,31 @@
         "h2": "Détection et gestion des anomalies (validation, correction)",
         "h3": "Répartition des électeurs par bureau de vote, avec carte Leaflet",
         "h4": "API sécurisée (JWT, bcrypt), tests pytest, migrations Alembic"
+      },
+      "images": {
+        "i1": "Tableau de bord du module : électeurs inscrits, doublons, anomalies et bureaux de vote",
+        "i2": "Analyse des doublons classés en certains, probables et indices",
+        "i3": "Anomalies du registre classées par niveau de gravité",
+        "i4": "Liste des électeurs filtrée par région, district et fokontany (données personnelles floutées)",
+        "i5": "Détail d'un bureau de vote et de ses électeurs inscrits (données personnelles floutées)"
       }
     },
-    "highlights_label": "fonctionnalités clés"
+    "highlights_label": "fonctionnalités clés",
+    "media": {
+      "images": "Voir les captures ({n})",
+      "video": "Voir la démo vidéo",
+      "image": "Voir la capture"
+    },
+    "code": {
+      "private": "Code source privé",
+      "confidential": "Code confidentiel — propriété de la CENI",
+      "contact": "En parler"
+    }
   },
   "contact": {
     "title": "contact",
-    "directory": "repertoire de contacts",
-    "system": "SYSTEME / COMMUNICATIONS",
+    "directory": "répertoire de contacts",
+    "system": "SYSTÈME / COMMUNICATIONS",
     "location": "localisation",
     "locationValue": "Antananarivo, Madagascar",
     "emailLabel": "e-mail",
@@ -117,28 +139,28 @@
     "github": "github",
     "githubValue": "github.com/afitiasarobidy-hub",
     "linkedin": "linkedin",
-    "linkedinValue": "linkedin.com/in/adelaïde-fitia-sarobidy",
+    "linkedinValue": "linkedin.com/in/adelaïde-euphrasie-fitia-sarobidy-0105743b6",
     "emailBtn": "MAIL",
     "copy": "COPIER",
     "copied": "OK",
     "nameLabel": "NOM",
-    "namePlaceholder": "Votre nom ...",
+    "namePlaceholder": "Votre nom…",
     "emailPlaceholder": "votre@email.com",
     "messageLabel": "MESSAGE",
-    "messagePlaceholder": "Votre message ...",
+    "messagePlaceholder": "Votre message…",
     "sendBtn": "Envoyer",
-    "sending": "ENVOI...",
+    "sending": "ENVOI…",
     "sent": "ENVOYÉ !",
-    "footer": "construit avec Next.js / TailwindCSS / Framer Motion / passion",
+    "footer": "conçu et développé avec Next.js · TailwindCSS · Framer Motion",
     "year": "2026",
-    "copyright": "tous droits reserves."
+    "copyright": "tous droits réservés."
   },
   "journey": {
     "title": "parcours",
     "current": "récent",
     "items": {
       "internship": {
-        "period": "2026",
+        "period": "juin — octobre 2026",
         "title": "Stage de fin d'études — Développeuse fullstack",
         "place": "CENI Madagascar",
         "description": "Conception et mise en œuvre d'un module de fiabilisation des listes électorales avec FastAPI, React et Oracle Database. Travail en méthode Scrum."

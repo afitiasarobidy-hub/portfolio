@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, X, Check, Briefcase, type LucideIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Check, Briefcase, Images, PlayCircle, Lock, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import { cn } from "@/lib/utils";
 import { useState, useEffect, useCallback } from "react";
@@ -11,6 +11,7 @@ type ProjectCategory = "devops" | "ai" | "fullstack" | "infrastructure" | "secur
 
 interface CarouselImage {
   src: string;
+  alt?: string;
 }
 
 interface ProjectCardProps {
@@ -22,6 +23,7 @@ interface ProjectCardProps {
   status: ProjectStatus;
   github?: string;
   video?: string;
+  videoLabel?: string;
   carousel?: CarouselImage[];
   featured?: boolean;
   year: number;
@@ -30,6 +32,7 @@ interface ProjectCardProps {
   highlights?: string[];
   highlightsLabel?: string;
   placeholderIcon?: LucideIcon;
+  code?: "private" | "confidential";
 }
 
 const categoryColors: { [key: string]: string } = {
@@ -50,12 +53,14 @@ export function ProjectCard({
   index,
   github,
   video,
+  videoLabel,
   carousel,
   featured,
   badge,
   highlights,
   highlightsLabel,
   placeholderIcon: PlaceholderIcon,
+  code,
 }: ProjectCardProps) {
   const { t } = useI18n();
   const categoryColor = categoryColors[category];
@@ -111,8 +116,8 @@ export function ProjectCard({
 
   // Combine carousel images + video 
   const mediaItems = [
-    ...(carousel ? carousel.map((c) => ({ type: "image" as const, src: c.src })) : []),
-    ...(video ? [{ type: "video" as const, src: video }] : []),
+    ...(carousel ? carousel.map((c) => ({ type: "image" as const, src: c.src, alt: c.alt ?? title })) : []),
+    ...(video ? [{ type: "video" as const, src: video, alt: videoLabel ?? title }] : []),
   ];
 
   const hasMedia = (carousel && carousel.length > 0) || video;
@@ -163,7 +168,7 @@ export function ProjectCard({
                 >
                   <img
                     src={slide.src}
-                    alt={title + " screenshot " + (i + 1)}
+                    alt={slide.alt ?? title}
                     className="w-full h-full object-cover object-top"
                   />
                 </motion.div>
@@ -236,6 +241,7 @@ export function ProjectCard({
             >
               <video
                 src={video}
+                aria-label={videoLabel ?? title}
                 className="w-full h-full object-cover"
                 muted
                 loop
@@ -336,6 +342,46 @@ export function ProjectCard({
           </div>
         </div>
 
+        {(mediaItems.length > 0 || code) && (
+          <div className="mx-5 mb-5 pt-4 border-t border-border/40 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            {mediaItems.length > 0 && (
+              <button
+                type="button"
+                onClick={() => openLightbox(0)}
+                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4"
+              >
+                {carousel && carousel.length > 0 ? (
+                  <>
+                    <Images className="w-4 h-4" />
+                    {carousel.length === 1
+                      ? String(t("projects.media.image"))
+                      : String(t("projects.media.images")).replace("{n}", String(carousel.length))}
+                  </>
+                ) : (
+                  <>
+                    <PlayCircle className="w-4 h-4" />
+                    {String(t("projects.media.video"))}
+                  </>
+                )}
+              </button>
+            )}
+            {code && (
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
+                <Lock className="w-3.5 h-3.5" />
+                {String(t("projects.code." + code))}
+                {code === "private" && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <a href="#contact" className="text-primary hover:underline underline-offset-4">
+                      {String(t("projects.code.contact"))}
+                    </a>
+                  </>
+                )}
+              </span>
+            )}
+          </div>
+        )}
+
         <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </motion.article>
 
@@ -391,12 +437,13 @@ export function ProjectCard({
               {mediaItems[lightboxIndex].type === "image" ? (
                 <img
                   src={mediaItems[lightboxIndex].src}
-                  alt={title}
+                  alt={mediaItems[lightboxIndex].alt}
                   className="max-w-full max-h-[85vh] object-contain rounded-lg"
                 />
               ) : (
                 <video
                   src={mediaItems[lightboxIndex].src}
+                  aria-label={mediaItems[lightboxIndex].alt}
                   className="max-w-full max-h-[85vh] object-contain rounded-lg"
                   controls
                   autoPlay
